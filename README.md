@@ -1,9 +1,9 @@
 # CSU CampusCart API
 
-**Course:** ITE 18 - Application Development and Emerging Technologies
-**Section:** ITE 18 - AQCK1
-**Students:** Trisha Mae B. Degamo & James Harold P. Gruta
-**Instructor:** Ms. Glaicel Araneta
+* **Course:** ITE 18 - Application Development and Emerging Technologies
+* **Section:** ITE 18 - AQCK1
+* **Students:** Trisha Mae B. Degamo & James Harold P. Gruta
+* **Instructor:** Ms. Glaicel Araneta
 
 ## 📌 Project Overview
 CSU CampusCart is a secure, RESTful API backend for a single-campus marketplace. It allows verified students to buy and sell items, manage carts, process orders with ACID transactions, track face-to-face deliveries, and communicate securely. The system strictly enforces campus email domains and platform moderation policies.
