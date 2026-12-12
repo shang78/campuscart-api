@@ -29,11 +29,11 @@ async function main() {
     create: { name: 'Food & Snacks' },
   });
 
-  // 3. Create Admin User
+  // 3. Create Admin User (Auto-Verified)
   const adminPassword = await bcrypt.hash('admin123', 10);
   await prisma.user.upsert({
     where: { email: 'admin@carsu.edu.ph' },
-    update: {},
+    update: { isVerified: true },
     create: {
       email: 'admin@carsu.edu.ph',
       password: adminPassword,
@@ -42,14 +42,15 @@ async function main() {
       studentNumber: 'ADMIN-001',
       role: Role.ADMIN,
       campusId: campus.id,
+      isVerified: true, // <-- ADDED
     },
   });
 
-  // 4. Create a Demo Seller & Store
+  // 4. Create a Demo Seller & Store (Auto-Verified)
   const sellerPassword = await bcrypt.hash('seller123', 10);
   const seller = await prisma.user.upsert({
     where: { email: 'seller@carsu.edu.ph' },
-    update: {},
+    update: { isVerified: true },
     create: {
       email: 'seller@carsu.edu.ph',
       password: sellerPassword,
@@ -58,6 +59,7 @@ async function main() {
       studentNumber: 'SELLER-001',
       role: Role.SELLER,
       campusId: campus.id,
+      isVerified: true, 
     },
   });
 
