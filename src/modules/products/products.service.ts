@@ -1,0 +1,62 @@
+import { Injectable, ForbiddenException, BadRequestException, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../../prisma/prisma.service';
+import { CreateProductDto } from './dto/create-product.dto';
+
+@Injectable()
+export class ProductsService {
+  constructor(private prisma: PrismaService) {}
+
+  private readonly prohibitedKeywords = [
+    'gun', 'weapon', 'knife', 'drug', 'weed', 'marijuana', 'cocaine', 
+    'alcohol', 'beer', 'liquor', 'vape', 'cigarette', 'tobacco', 
+    'gamble', 'casino', 'pirated', 'fake id'
+  ];
+
+  async createProduct(userId: number, dto: CreateProductDto) {
+    const textToCheck = `${dto.name} ${dto.description || ''}`.toLowerCase();
+    const foundKeyword = this.prohibitedKeywords.find(keyword => textToCheck.includes(keyword));
+    if (foundKeyword) throw new BadRequestException(`Policy Violation: Prohibited keyword ("${foundKeyword}").`);
+
+    const store = await this.prisma.store.findUnique({ where: { ownerId: userId } });
+    if (!store) throw new ForbiddenException('You must create a store first.');
+
+    return this.prisma.product.create({ data: { ...dto, storeId: store.id } });
+  }
+
+  async findAllProducts() {
+    return this.prisma.product.findMany({ include: { store: true, category: true } });
+  }
+
+  async findMyProducts(userId: number) {
+    return this.prisma.product.findMany({ where: { store: { ownerId: userId } }, include: { category: true } });
+  }
+
+  async findOne(id: number) {
+    const product = await this.prisma.product.findUnique({
+      where: { id },
+      include: { store: true, category: true, reviews: true }
+    });
+    if (!product) throw new NotFoundException('Product not found');
+    return product;
+  }
+
+  async remove(id: number) {
+    return this.prisma.product.delete({ where: { id } });
+  }
+
+  async reportProduct(userId: number, productId: number, reason: string) {
+    return this.prisma.productReport.create({ data: { reporterId: userId, productId, reason } });
+  }
+
+  async getReports() {
+    return this.prisma.productReport.findMany({ include: { product: true, reporter: true } });
+  }
+
+  // NEW: Admin resolves a report
+  async resolveReport(reportId: number, status: 'RESOLVED' | 'DISMISSED') {
+    return this.prisma.productReport.update({
+      where: { id: reportId },
+      data: { status },
+    });
+  }
+}

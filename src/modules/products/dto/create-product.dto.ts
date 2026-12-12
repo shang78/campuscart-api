@@ -1,0 +1,27 @@
+import { IsNotEmpty, IsNumber, IsString, Min } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
+
+export class CreateProductDto {
+  @ApiProperty()
+  @IsNotEmpty()
+  @IsString()
+  name: string;
+
+  @ApiProperty()
+  @IsString()
+  description: string;
+
+  @ApiProperty()
+  @IsNumber()
+  @Min(1)
+  price: number;
+
+  @ApiProperty()
+  @IsNumber()
+  @Min(1)
+  stock: number;
+
+  @ApiProperty()
+  @IsNumber()
+  categoryId: number;
+}
