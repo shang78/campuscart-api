@@ -7,6 +7,7 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  // Allow CORS for the frontend
   app.enableCors({
     origin: '*',
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
@@ -30,7 +31,9 @@ async function bootstrap() {
   SwaggerModule.setup('api/docs', app, document);
 
   const port = process.env.PORT || 3000;
-  await app.listen(port);
+  
+  // 🚨 CRITICAL FIX: Bind to '0.0.0.0' so Render can detect the open port
+  await app.listen(port, '0.0.0.0');
   
   console.log(`🚀 Application is running on port: ${port}`);
   console.log(`📚 Swagger Docs available at: /api/docs`);
