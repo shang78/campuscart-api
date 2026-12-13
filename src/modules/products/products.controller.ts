@@ -54,7 +54,7 @@ export class ProductsController {
   @Get('admin/reports')
   getReports() { return this.productsService.getReports(); }
 
-  // NEW: Admin resolve report route
+ 
   @ApiBearerAuth()
   @UseGuards(AuthGuard('jwt'), RolesGuard)
   @Roles(Role.ADMIN)

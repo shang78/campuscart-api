@@ -35,7 +35,7 @@ export class ReviewsService {
     });
   }
 
-  // NEW: Get Reviews for Seller
+
   async getStoreReviews(userId: number) {
     return this.prisma.review.findMany({
       where: { orderItem: { product: { store: { ownerId: userId } } } },

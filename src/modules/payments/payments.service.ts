@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { CreatePaymentDto, PaymentMethod } from './dto/create-payment.dto';
-import { OrderStatus } from '../../generated/prisma/client'; // <-- Import the Enum
+import { OrderStatus } from '../../generated/prisma/client';
 
 @Injectable()
 export class PaymentsService {
@@ -19,12 +19,11 @@ export class PaymentsService {
     // 1. Simulate Online Gateway Processing
     let paymentStatus = 'PENDING';
     
-    // Tell TypeScript that this variable is the OrderStatus Enum, not a generic string
     let orderStatus: OrderStatus = OrderStatus.PENDING; 
     
     if (dto.method === PaymentMethod.GATEWAY) {
       paymentStatus = 'CONFIRMED';
-      orderStatus = OrderStatus.PAID; // Using the Enum here
+      orderStatus = OrderStatus.PAID; 
       
       const mockTxnId = `TXN-${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
       console.log(`[Mock Gateway] Successfully processed online payment! Transaction ID: ${mockTxnId}`);
@@ -43,7 +42,7 @@ export class PaymentsService {
     // 3. Update the order status
     await this.prisma.order.update({
       where: { id: order.id },
-      data: { status: orderStatus }, // Now TypeScript is happy!
+      data: { status: orderStatus }, 
     });
 
     return {

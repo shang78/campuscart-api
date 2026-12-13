@@ -18,7 +18,7 @@ export class ReviewsController {
     return this.reviewsService.createReview(user, dto);
   }
 
-  // NEW: Get Seller's Store Reviews
+ 
   @Get('my-store-reviews')
   getStoreReviews(@CurrentUser() user: AuthUser) {
     return this.reviewsService.getStoreReviews(user.userId);

@@ -12,7 +12,7 @@ import { ReviewsModule } from './modules/reviews/reviews.module';
 import { PaymentsModule } from './modules/payments/payments.module';
 import { UsersModule } from './modules/users/users.module';
 import { CategoriesModule } from './modules/categories/categories.module';
-import { MessagesModule } from './modules/messages/messages.module'; // NEW
+import { MessagesModule } from './modules/messages/messages.module'; 
 
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { APP_GUARD } from '@nestjs/core';
@@ -21,7 +21,7 @@ import { APP_GUARD } from '@nestjs/core';
   imports: [
     PrismaModule, AuthModule, StoresModule, ProductsModule, CartModule, 
     OrdersModule, DeliveriesModule, ReviewsModule, PaymentsModule, 
-    UsersModule, CategoriesModule, MessagesModule, // Added MessagesModule
+    UsersModule, CategoriesModule, MessagesModule, 
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 100 }]),
   ],
   controllers: [AppController],

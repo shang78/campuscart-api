@@ -6,7 +6,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { Module } from '@nestjs/common/decorators/modules/index.js';
 
 @Module({
-  imports: [PrismaModule, AuthModule], // <-- Add to imports
+  imports: [PrismaModule, AuthModule],
   controllers: [AppController],
   providers: [AppService],
 })

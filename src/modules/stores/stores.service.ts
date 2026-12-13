@@ -34,7 +34,6 @@ export class StoresService {
     return this.prisma.store.update({ where: { id: store.id }, data: { name } });
   }
 
-  // --- NEW: Seller Applications ---
   async applyForSeller(userId: number, reason: string) {
     const existing = await this.prisma.sellerApplication.findUnique({ where: { userId } });
     if (existing) throw new BadRequestException('You already applied.');

@@ -63,7 +63,7 @@ export class StoresController {
   @UseGuards(AuthGuard('jwt'), RolesGuard)
   @Roles(Role.ADMIN)
   @Post('payouts')
-  createPayout(@Body() dto: CreatePayoutDto) { // <-- Uses DTO now
+  createPayout(@Body() dto: CreatePayoutDto) { 
     return this.storesService.createPayout(dto.storeId, dto.amount);
   }
 }

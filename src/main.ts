@@ -32,7 +32,7 @@ async function bootstrap() {
 
   const port = process.env.PORT || 3000;
   
-  // 🚨 CRITICAL FIX: Bind to '0.0.0.0' so Render can detect the open port
+ 
   await app.listen(port, '0.0.0.0');
   
   console.log(`🚀 Application is running on port: ${port}`);

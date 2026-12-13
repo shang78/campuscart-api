@@ -28,7 +28,7 @@ export class UsersService {
     return this.prisma.user.update({ where: { id }, data, select: { id: true, firstName: true, lastName: true } });
   }
 
-  // --- NEW: Notifications ---
+ 
   async getNotifications(userId: number) {
     return this.prisma.notification.findMany({ where: { userId }, orderBy: { createdAt: 'desc' } });
   }

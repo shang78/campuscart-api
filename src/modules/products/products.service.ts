@@ -52,7 +52,7 @@ export class ProductsService {
     return this.prisma.productReport.findMany({ include: { product: true, reporter: true } });
   }
 
-  // NEW: Admin resolves a report
+ 
   async resolveReport(reportId: number, status: 'RESOLVED' | 'DISMISSED') {
     return this.prisma.productReport.update({
       where: { id: reportId },
