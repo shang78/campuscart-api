@@ -1,4 +1,4 @@
-import { Controller, Post, Body, UseGuards, Get, Query, BadRequestException } from '@nestjs/common';
+import { Controller, Post, Body, UseGuards, Get } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
@@ -19,12 +19,6 @@ export class AuthController {
     return this.authService.register(dto);
   }
 
-  @Get('verify-email')
-  verifyEmail(@Query('token') token: string) {
-    if (!token) throw new BadRequestException('Token is required');
-    return this.authService.verifyEmail(token);
-  }
-
   @Throttle({ default: { limit: 5, ttl: 60000 } }) 
   @Post('login')
   login(@Body() dto: LoginDto) {
@@ -35,7 +29,6 @@ export class AuthController {
   @UseGuards(AuthGuard('jwt'))
   @Get('profile')
   getProfile(@CurrentUser() user: AuthUser) {
-    // CHANGED: Fetch the full user from the database instead of just returning the JWT payload
     return this.authService.getProfile(user.userId); 
   }
 }
