@@ -103,13 +103,14 @@ model Product {
   description String?
   price       Decimal    @db.Decimal(10, 2)
   stock       Int
+  imageUrl    String?   
   storeId     Int
   store       Store      @relation(fields: [storeId], references: [id])
   categoryId  Int
   category    Category   @relation(fields: [categoryId], references: [id])
   cartItems   CartItem[]
   orderItems  OrderItem[]
-  reports     ProductReport[] // New
+  reports     ProductReport[]
 }
 
 model Cart {

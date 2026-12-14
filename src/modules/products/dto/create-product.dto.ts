@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsNumber, IsString, Min } from 'class-validator';
+import { IsNotEmpty, IsNumber, IsString, Min, IsOptional } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateProductDto {
@@ -24,4 +24,10 @@ export class CreateProductDto {
   @ApiProperty()
   @IsNumber()
   categoryId: number;
+
+  
+  @ApiProperty({ required: false, example: 'https://example.com/image.jpg' })
+  @IsString()
+  @IsOptional()
+  imageUrl?: string;
 }
