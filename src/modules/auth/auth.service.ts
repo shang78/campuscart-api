@@ -17,35 +17,6 @@ export class AuthService {
     return Math.floor(100000 + Math.random() * 900000).toString();
   }
 
-  private async sendVerificationEmail(email: string, code: string) {
-    const apiKey = process.env.RESEND_API_KEY;
-    const from = process.env.EMAIL_FROM || 'CampusCart <onboarding@resend.dev>';
-
-    if (!apiKey) {
-      console.log(`Verification code for ${email}: ${code}`);
-      return;
-    }
-
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from,
-        to: email,
-        subject: 'Your CampusCart Verification Code',
-        html: `<p>Your 6-digit verification code is: <strong>${code}</strong></p><p>This code expires in 15 minutes.</p>`,
-      }),
-    });
-
-    if (!res.ok) {
-      console.error('Email send failed:', await res.text());
-      console.log(`Verification code for ${email}: ${code}`);
-    }
-  }
-
   async register(dto: RegisterDto) {
     const domain = dto.email.split('@')[1];
     const campus = await this.prisma.campus.findUnique({
@@ -64,25 +35,26 @@ export class AuthService {
     }
 
     const hashedPassword = await bcrypt.hash(dto.password, 10);
-    const code = this.generateCode();
-    const expires = new Date(Date.now() + 15 * 60 * 1000);
+    const code = dto.verificationCode?.trim() || this.generateCode();
 
-    const user = await this.prisma.user.create({
+    await this.prisma.user.create({
       data: {
-        ...dto,
+        firstName: dto.firstName,
+        lastName: dto.lastName,
+        studentNumber: dto.studentNumber,
+        email: dto.email,
         password: hashedPassword,
         campusId: campus.id,
         role: Role.BUYER,
         isVerified: false,
         verificationCode: code,
-        verificationCodeExpires: expires,
+        verificationCodeExpires: new Date(Date.now() + 10 * 60 * 1000),
       },
     });
 
-    await this.sendVerificationEmail(user.email, code);
-
     return {
-      message: 'Registration successful. Please check your email for the 6-digit verification code.',
+      message: 'Registration successful. Please verify your email using the 6-digit code.',
+      verificationCode: code,
     };
   }
 
@@ -93,7 +65,7 @@ export class AuthService {
     if (!user.verificationCode || user.verificationCode !== code) {
       throw new BadRequestException('Invalid verification code.');
     }
-    if (!user.verificationCodeExpires || new Date() > user.verificationCodeExpires) {
+    if (user.verificationCodeExpires && new Date() > user.verificationCodeExpires) {
       throw new BadRequestException('Verification code has expired.');
     }
 
@@ -115,16 +87,19 @@ export class AuthService {
     if (user.isVerified) throw new BadRequestException('User is already verified.');
 
     const code = this.generateCode();
-    const expires = new Date(Date.now() + 15 * 60 * 1000);
 
     await this.prisma.user.update({
       where: { id: user.id },
-      data: { verificationCode: code, verificationCodeExpires: expires },
+      data: {
+        verificationCode: code,
+        verificationCodeExpires: new Date(Date.now() + 10 * 60 * 1000),
+      },
     });
 
-    await this.sendVerificationEmail(user.email, code);
-
-    return { message: 'A new verification code has been sent to your email.' };
+    return {
+      message: 'A new verification code has been generated.',
+      verificationCode: code,
+    };
   }
 
   async login(dto: LoginDto) {
