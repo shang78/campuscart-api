@@ -106,7 +106,8 @@ export const UserScalarFieldEnum = {
   role: 'role',
   campusId: 'campusId',
   isVerified: 'isVerified',
-  verificationToken: 'verificationToken'
+  verificationCode: 'verificationCode',
+  verificationCodeExpires: 'verificationCodeExpires'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]

@@ -46,7 +46,8 @@ export type UserMinAggregateOutputType = {
   role: $Enums.Role | null
   campusId: number | null
   isVerified: boolean | null
-  verificationToken: string | null
+  verificationCode: string | null
+  verificationCodeExpires: Date | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -59,7 +60,8 @@ export type UserMaxAggregateOutputType = {
   role: $Enums.Role | null
   campusId: number | null
   isVerified: boolean | null
-  verificationToken: string | null
+  verificationCode: string | null
+  verificationCodeExpires: Date | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -72,7 +74,8 @@ export type UserCountAggregateOutputType = {
   role: number
   campusId: number
   isVerified: number
-  verificationToken: number
+  verificationCode: number
+  verificationCodeExpires: number
   _all: number
 }
 
@@ -97,7 +100,8 @@ export type UserMinAggregateInputType = {
   role?: true
   campusId?: true
   isVerified?: true
-  verificationToken?: true
+  verificationCode?: true
+  verificationCodeExpires?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -110,7 +114,8 @@ export type UserMaxAggregateInputType = {
   role?: true
   campusId?: true
   isVerified?: true
-  verificationToken?: true
+  verificationCode?: true
+  verificationCodeExpires?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -123,7 +128,8 @@ export type UserCountAggregateInputType = {
   role?: true
   campusId?: true
   isVerified?: true
-  verificationToken?: true
+  verificationCode?: true
+  verificationCodeExpires?: true
   _all?: true
 }
 
@@ -223,7 +229,8 @@ export type UserGroupByOutputType = {
   role: $Enums.Role
   campusId: number
   isVerified: boolean
-  verificationToken: string | null
+  verificationCode: string | null
+  verificationCodeExpires: Date | null
   _count: UserCountAggregateOutputType | null
   _avg: UserAvgAggregateOutputType | null
   _sum: UserSumAggregateOutputType | null
@@ -259,7 +266,8 @@ export type UserWhereInput = {
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   campusId?: Prisma.IntFilter<"User"> | number
   isVerified?: Prisma.BoolFilter<"User"> | boolean
-  verificationToken?: Prisma.StringNullableFilter<"User"> | string | null
+  verificationCode?: Prisma.StringNullableFilter<"User"> | string | null
+  verificationCodeExpires?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   campus?: Prisma.XOR<Prisma.CampusScalarRelationFilter, Prisma.CampusWhereInput>
   store?: Prisma.XOR<Prisma.StoreNullableScalarRelationFilter, Prisma.StoreWhereInput> | null
   cart?: Prisma.XOR<Prisma.CartNullableScalarRelationFilter, Prisma.CartWhereInput> | null
@@ -282,7 +290,8 @@ export type UserOrderByWithRelationInput = {
   role?: Prisma.SortOrder
   campusId?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
-  verificationToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  verificationCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  verificationCodeExpires?: Prisma.SortOrderInput | Prisma.SortOrder
   campus?: Prisma.CampusOrderByWithRelationInput
   store?: Prisma.StoreOrderByWithRelationInput
   cart?: Prisma.CartOrderByWithRelationInput
@@ -308,7 +317,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   campusId?: Prisma.IntFilter<"User"> | number
   isVerified?: Prisma.BoolFilter<"User"> | boolean
-  verificationToken?: Prisma.StringNullableFilter<"User"> | string | null
+  verificationCode?: Prisma.StringNullableFilter<"User"> | string | null
+  verificationCodeExpires?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   campus?: Prisma.XOR<Prisma.CampusScalarRelationFilter, Prisma.CampusWhereInput>
   store?: Prisma.XOR<Prisma.StoreNullableScalarRelationFilter, Prisma.StoreWhereInput> | null
   cart?: Prisma.XOR<Prisma.CartNullableScalarRelationFilter, Prisma.CartWhereInput> | null
@@ -331,7 +341,8 @@ export type UserOrderByWithAggregationInput = {
   role?: Prisma.SortOrder
   campusId?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
-  verificationToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  verificationCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  verificationCodeExpires?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
@@ -352,7 +363,8 @@ export type UserScalarWhereWithAggregatesInput = {
   role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
   campusId?: Prisma.IntWithAggregatesFilter<"User"> | number
   isVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
-  verificationToken?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  verificationCode?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  verificationCodeExpires?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
 }
 
 export type UserCreateInput = {
@@ -363,7 +375,8 @@ export type UserCreateInput = {
   studentNumber: string
   role?: $Enums.Role
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   campus: Prisma.CampusCreateNestedOneWithoutUsersInput
   store?: Prisma.StoreCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartCreateNestedOneWithoutUserInput
@@ -386,7 +399,8 @@ export type UserUncheckedCreateInput = {
   role?: $Enums.Role
   campusId: number
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   store?: Prisma.StoreUncheckedCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutBuyerInput
@@ -406,7 +420,8 @@ export type UserUpdateInput = {
   studentNumber?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   campus?: Prisma.CampusUpdateOneRequiredWithoutUsersNestedInput
   store?: Prisma.StoreUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUpdateOneWithoutUserNestedInput
@@ -429,7 +444,8 @@ export type UserUncheckedUpdateInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   campusId?: Prisma.IntFieldUpdateOperationsInput | number
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   store?: Prisma.StoreUncheckedUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutBuyerNestedInput
@@ -451,7 +467,8 @@ export type UserCreateManyInput = {
   role?: $Enums.Role
   campusId: number
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
 }
 
 export type UserUpdateManyMutationInput = {
@@ -462,7 +479,8 @@ export type UserUpdateManyMutationInput = {
   studentNumber?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -475,7 +493,8 @@ export type UserUncheckedUpdateManyInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   campusId?: Prisma.IntFieldUpdateOperationsInput | number
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UserListRelationFilter = {
@@ -498,7 +517,8 @@ export type UserCountOrderByAggregateInput = {
   role?: Prisma.SortOrder
   campusId?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
-  verificationToken?: Prisma.SortOrder
+  verificationCode?: Prisma.SortOrder
+  verificationCodeExpires?: Prisma.SortOrder
 }
 
 export type UserAvgOrderByAggregateInput = {
@@ -516,7 +536,8 @@ export type UserMaxOrderByAggregateInput = {
   role?: Prisma.SortOrder
   campusId?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
-  verificationToken?: Prisma.SortOrder
+  verificationCode?: Prisma.SortOrder
+  verificationCodeExpires?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -529,7 +550,8 @@ export type UserMinOrderByAggregateInput = {
   role?: Prisma.SortOrder
   campusId?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
-  verificationToken?: Prisma.SortOrder
+  verificationCode?: Prisma.SortOrder
+  verificationCodeExpires?: Prisma.SortOrder
 }
 
 export type UserSumOrderByAggregateInput = {
@@ -594,6 +616,10 @@ export type BoolFieldUpdateOperationsInput = {
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
 }
 
 export type UserCreateNestedOneWithoutStoreInput = {
@@ -730,7 +756,8 @@ export type UserCreateWithoutCampusInput = {
   studentNumber: string
   role?: $Enums.Role
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   store?: Prisma.StoreCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartCreateNestedOneWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutBuyerInput
@@ -751,7 +778,8 @@ export type UserUncheckedCreateWithoutCampusInput = {
   studentNumber: string
   role?: $Enums.Role
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   store?: Prisma.StoreUncheckedCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutBuyerInput
@@ -802,7 +830,8 @@ export type UserScalarWhereInput = {
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   campusId?: Prisma.IntFilter<"User"> | number
   isVerified?: Prisma.BoolFilter<"User"> | boolean
-  verificationToken?: Prisma.StringNullableFilter<"User"> | string | null
+  verificationCode?: Prisma.StringNullableFilter<"User"> | string | null
+  verificationCodeExpires?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
 }
 
 export type UserCreateWithoutStoreInput = {
@@ -813,7 +842,8 @@ export type UserCreateWithoutStoreInput = {
   studentNumber: string
   role?: $Enums.Role
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   campus: Prisma.CampusCreateNestedOneWithoutUsersInput
   cart?: Prisma.CartCreateNestedOneWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutBuyerInput
@@ -835,7 +865,8 @@ export type UserUncheckedCreateWithoutStoreInput = {
   role?: $Enums.Role
   campusId: number
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutBuyerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
@@ -870,7 +901,8 @@ export type UserUpdateWithoutStoreInput = {
   studentNumber?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   campus?: Prisma.CampusUpdateOneRequiredWithoutUsersNestedInput
   cart?: Prisma.CartUpdateOneWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutBuyerNestedInput
@@ -892,7 +924,8 @@ export type UserUncheckedUpdateWithoutStoreInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   campusId?: Prisma.IntFieldUpdateOperationsInput | number
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutBuyerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
@@ -911,7 +944,8 @@ export type UserCreateWithoutCartInput = {
   studentNumber: string
   role?: $Enums.Role
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   campus: Prisma.CampusCreateNestedOneWithoutUsersInput
   store?: Prisma.StoreCreateNestedOneWithoutOwnerInput
   orders?: Prisma.OrderCreateNestedManyWithoutBuyerInput
@@ -933,7 +967,8 @@ export type UserUncheckedCreateWithoutCartInput = {
   role?: $Enums.Role
   campusId: number
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   store?: Prisma.StoreUncheckedCreateNestedOneWithoutOwnerInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutBuyerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
@@ -968,7 +1003,8 @@ export type UserUpdateWithoutCartInput = {
   studentNumber?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   campus?: Prisma.CampusUpdateOneRequiredWithoutUsersNestedInput
   store?: Prisma.StoreUpdateOneWithoutOwnerNestedInput
   orders?: Prisma.OrderUpdateManyWithoutBuyerNestedInput
@@ -990,7 +1026,8 @@ export type UserUncheckedUpdateWithoutCartInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   campusId?: Prisma.IntFieldUpdateOperationsInput | number
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   store?: Prisma.StoreUncheckedUpdateOneWithoutOwnerNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutBuyerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
@@ -1009,7 +1046,8 @@ export type UserCreateWithoutOrdersInput = {
   studentNumber: string
   role?: $Enums.Role
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   campus: Prisma.CampusCreateNestedOneWithoutUsersInput
   store?: Prisma.StoreCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartCreateNestedOneWithoutUserInput
@@ -1031,7 +1069,8 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   role?: $Enums.Role
   campusId: number
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   store?: Prisma.StoreUncheckedCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
@@ -1066,7 +1105,8 @@ export type UserUpdateWithoutOrdersInput = {
   studentNumber?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   campus?: Prisma.CampusUpdateOneRequiredWithoutUsersNestedInput
   store?: Prisma.StoreUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUpdateOneWithoutUserNestedInput
@@ -1088,7 +1128,8 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   campusId?: Prisma.IntFieldUpdateOperationsInput | number
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   store?: Prisma.StoreUncheckedUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
@@ -1107,7 +1148,8 @@ export type UserCreateWithoutReviewsInput = {
   studentNumber: string
   role?: $Enums.Role
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   campus: Prisma.CampusCreateNestedOneWithoutUsersInput
   store?: Prisma.StoreCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartCreateNestedOneWithoutUserInput
@@ -1129,7 +1171,8 @@ export type UserUncheckedCreateWithoutReviewsInput = {
   role?: $Enums.Role
   campusId: number
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   store?: Prisma.StoreUncheckedCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutBuyerInput
@@ -1164,7 +1207,8 @@ export type UserUpdateWithoutReviewsInput = {
   studentNumber?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   campus?: Prisma.CampusUpdateOneRequiredWithoutUsersNestedInput
   store?: Prisma.StoreUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUpdateOneWithoutUserNestedInput
@@ -1186,7 +1230,8 @@ export type UserUncheckedUpdateWithoutReviewsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   campusId?: Prisma.IntFieldUpdateOperationsInput | number
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   store?: Prisma.StoreUncheckedUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutBuyerNestedInput
@@ -1205,7 +1250,8 @@ export type UserCreateWithoutSellerApplicationInput = {
   studentNumber: string
   role?: $Enums.Role
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   campus: Prisma.CampusCreateNestedOneWithoutUsersInput
   store?: Prisma.StoreCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartCreateNestedOneWithoutUserInput
@@ -1227,7 +1273,8 @@ export type UserUncheckedCreateWithoutSellerApplicationInput = {
   role?: $Enums.Role
   campusId: number
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   store?: Prisma.StoreUncheckedCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutBuyerInput
@@ -1262,7 +1309,8 @@ export type UserUpdateWithoutSellerApplicationInput = {
   studentNumber?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   campus?: Prisma.CampusUpdateOneRequiredWithoutUsersNestedInput
   store?: Prisma.StoreUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUpdateOneWithoutUserNestedInput
@@ -1284,7 +1332,8 @@ export type UserUncheckedUpdateWithoutSellerApplicationInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   campusId?: Prisma.IntFieldUpdateOperationsInput | number
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   store?: Prisma.StoreUncheckedUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutBuyerNestedInput
@@ -1303,7 +1352,8 @@ export type UserCreateWithoutReportedProductsInput = {
   studentNumber: string
   role?: $Enums.Role
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   campus: Prisma.CampusCreateNestedOneWithoutUsersInput
   store?: Prisma.StoreCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartCreateNestedOneWithoutUserInput
@@ -1325,7 +1375,8 @@ export type UserUncheckedCreateWithoutReportedProductsInput = {
   role?: $Enums.Role
   campusId: number
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   store?: Prisma.StoreUncheckedCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutBuyerInput
@@ -1360,7 +1411,8 @@ export type UserUpdateWithoutReportedProductsInput = {
   studentNumber?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   campus?: Prisma.CampusUpdateOneRequiredWithoutUsersNestedInput
   store?: Prisma.StoreUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUpdateOneWithoutUserNestedInput
@@ -1382,7 +1434,8 @@ export type UserUncheckedUpdateWithoutReportedProductsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   campusId?: Prisma.IntFieldUpdateOperationsInput | number
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   store?: Prisma.StoreUncheckedUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutBuyerNestedInput
@@ -1401,7 +1454,8 @@ export type UserCreateWithoutSentMessagesInput = {
   studentNumber: string
   role?: $Enums.Role
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   campus: Prisma.CampusCreateNestedOneWithoutUsersInput
   store?: Prisma.StoreCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartCreateNestedOneWithoutUserInput
@@ -1423,7 +1477,8 @@ export type UserUncheckedCreateWithoutSentMessagesInput = {
   role?: $Enums.Role
   campusId: number
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   store?: Prisma.StoreUncheckedCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutBuyerInput
@@ -1447,7 +1502,8 @@ export type UserCreateWithoutReceivedMessagesInput = {
   studentNumber: string
   role?: $Enums.Role
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   campus: Prisma.CampusCreateNestedOneWithoutUsersInput
   store?: Prisma.StoreCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartCreateNestedOneWithoutUserInput
@@ -1469,7 +1525,8 @@ export type UserUncheckedCreateWithoutReceivedMessagesInput = {
   role?: $Enums.Role
   campusId: number
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   store?: Prisma.StoreUncheckedCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutBuyerInput
@@ -1504,7 +1561,8 @@ export type UserUpdateWithoutSentMessagesInput = {
   studentNumber?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   campus?: Prisma.CampusUpdateOneRequiredWithoutUsersNestedInput
   store?: Prisma.StoreUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUpdateOneWithoutUserNestedInput
@@ -1526,7 +1584,8 @@ export type UserUncheckedUpdateWithoutSentMessagesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   campusId?: Prisma.IntFieldUpdateOperationsInput | number
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   store?: Prisma.StoreUncheckedUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutBuyerNestedInput
@@ -1556,7 +1615,8 @@ export type UserUpdateWithoutReceivedMessagesInput = {
   studentNumber?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   campus?: Prisma.CampusUpdateOneRequiredWithoutUsersNestedInput
   store?: Prisma.StoreUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUpdateOneWithoutUserNestedInput
@@ -1578,7 +1638,8 @@ export type UserUncheckedUpdateWithoutReceivedMessagesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   campusId?: Prisma.IntFieldUpdateOperationsInput | number
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   store?: Prisma.StoreUncheckedUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutBuyerNestedInput
@@ -1597,7 +1658,8 @@ export type UserCreateWithoutNotificationsInput = {
   studentNumber: string
   role?: $Enums.Role
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   campus: Prisma.CampusCreateNestedOneWithoutUsersInput
   store?: Prisma.StoreCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartCreateNestedOneWithoutUserInput
@@ -1619,7 +1681,8 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   role?: $Enums.Role
   campusId: number
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
   store?: Prisma.StoreUncheckedCreateNestedOneWithoutOwnerInput
   cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutBuyerInput
@@ -1654,7 +1717,8 @@ export type UserUpdateWithoutNotificationsInput = {
   studentNumber?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   campus?: Prisma.CampusUpdateOneRequiredWithoutUsersNestedInput
   store?: Prisma.StoreUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUpdateOneWithoutUserNestedInput
@@ -1676,7 +1740,8 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   campusId?: Prisma.IntFieldUpdateOperationsInput | number
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   store?: Prisma.StoreUncheckedUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutBuyerNestedInput
@@ -1696,7 +1761,8 @@ export type UserCreateManyCampusInput = {
   studentNumber: string
   role?: $Enums.Role
   isVerified?: boolean
-  verificationToken?: string | null
+  verificationCode?: string | null
+  verificationCodeExpires?: Date | string | null
 }
 
 export type UserUpdateWithoutCampusInput = {
@@ -1707,7 +1773,8 @@ export type UserUpdateWithoutCampusInput = {
   studentNumber?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   store?: Prisma.StoreUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUpdateOneWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutBuyerNestedInput
@@ -1728,7 +1795,8 @@ export type UserUncheckedUpdateWithoutCampusInput = {
   studentNumber?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   store?: Prisma.StoreUncheckedUpdateOneWithoutOwnerNestedInput
   cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutBuyerNestedInput
@@ -1749,7 +1817,8 @@ export type UserUncheckedUpdateManyWithoutCampusInput = {
   studentNumber?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  verificationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -1838,7 +1907,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   role?: boolean
   campusId?: boolean
   isVerified?: boolean
-  verificationToken?: boolean
+  verificationCode?: boolean
+  verificationCodeExpires?: boolean
   campus?: boolean | Prisma.CampusDefaultArgs<ExtArgs>
   store?: boolean | Prisma.User$storeArgs<ExtArgs>
   cart?: boolean | Prisma.User$cartArgs<ExtArgs>
@@ -1862,7 +1932,8 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   role?: boolean
   campusId?: boolean
   isVerified?: boolean
-  verificationToken?: boolean
+  verificationCode?: boolean
+  verificationCodeExpires?: boolean
   campus?: boolean | Prisma.CampusDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1876,7 +1947,8 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   role?: boolean
   campusId?: boolean
   isVerified?: boolean
-  verificationToken?: boolean
+  verificationCode?: boolean
+  verificationCodeExpires?: boolean
   campus?: boolean | Prisma.CampusDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1890,10 +1962,11 @@ export type UserSelectScalar = {
   role?: boolean
   campusId?: boolean
   isVerified?: boolean
-  verificationToken?: boolean
+  verificationCode?: boolean
+  verificationCodeExpires?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "password" | "firstName" | "lastName" | "studentNumber" | "role" | "campusId" | "isVerified" | "verificationToken", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "password" | "firstName" | "lastName" | "studentNumber" | "role" | "campusId" | "isVerified" | "verificationCode" | "verificationCodeExpires", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   campus?: boolean | Prisma.CampusDefaultArgs<ExtArgs>
   store?: boolean | Prisma.User$storeArgs<ExtArgs>
@@ -1938,7 +2011,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     role: $Enums.Role
     campusId: number
     isVerified: boolean
-    verificationToken: string | null
+    verificationCode: string | null
+    verificationCodeExpires: Date | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -2381,7 +2455,8 @@ export interface UserFieldRefs {
   readonly role: Prisma.FieldRef<"User", 'Role'>
   readonly campusId: Prisma.FieldRef<"User", 'Int'>
   readonly isVerified: Prisma.FieldRef<"User", 'Boolean'>
-  readonly verificationToken: Prisma.FieldRef<"User", 'String'>
+  readonly verificationCode: Prisma.FieldRef<"User", 'String'>
+  readonly verificationCodeExpires: Prisma.FieldRef<"User", 'DateTime'>
 }
     
 
