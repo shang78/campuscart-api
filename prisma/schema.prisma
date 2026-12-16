@@ -67,8 +67,6 @@ model User {
   cart              Cart?
   orders            Order[]
   reviews           Review[]
-  
-  // New Relations
   sellerApplication SellerApplication?
   notifications     Notification[]
   reportedProducts  ProductReport[]
@@ -98,16 +96,16 @@ model Category {
 }
 
 model Product {
-  id          Int        @id @default(autoincrement())
+  id          Int             @id @default(autoincrement())
   name        String
   description String?
-  price       Decimal    @db.Decimal(10, 2)
+  price       Decimal         @db.Decimal(10, 2)
   stock       Int
-  imageUrl    String?   
+  imageUrl    String?
   storeId     Int
-  store       Store      @relation(fields: [storeId], references: [id])
+  store       Store           @relation(fields: [storeId], references: [id])
   categoryId  Int
-  category    Category   @relation(fields: [categoryId], references: [id])
+  category    Category        @relation(fields: [categoryId], references: [id])
   cartItems   CartItem[]
   orderItems  OrderItem[]
   reports     ProductReport[]

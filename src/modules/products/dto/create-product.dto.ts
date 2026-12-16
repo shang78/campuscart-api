@@ -25,8 +25,11 @@ export class CreateProductDto {
   @IsNumber()
   categoryId: number;
 
-  
-  @ApiProperty({ required: false, example: 'https://example.com/image.jpg' })
+  @ApiProperty({
+    required: false,
+    example: 'https://example.com/image.jpg',
+    description: 'Public image URL or Base64 data URL (data:image/jpeg;base64,...)',
+  })
   @IsString()
   @IsOptional()
   imageUrl?: string;
