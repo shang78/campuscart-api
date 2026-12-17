@@ -13,6 +13,41 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
+  private generateCode() {
+    return Math.floor(100000 + Math.random() * 900000).toString();
+  }
+
+  private async sendVerificationEmail(email: string, code: string) {
+    console.log(`Verification code for ${email}: ${code}`);
+
+    const apiKey = process.env.RESEND_API_KEY;
+    const from = process.env.EMAIL_FROM || 'CampusCart <onboarding@resend.dev>';
+
+    if (!apiKey) return;
+
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from,
+          to: email,
+          subject: 'Your CampusCart Verification Code',
+          html: `<p>Your 6-digit verification code is: <strong>${code}</strong></p>`,
+        }),
+      });
+
+      if (!res.ok) {
+        console.error('Email send failed:', await res.text());
+      }
+    } catch (err) {
+      console.error('Email send error:', err);
+    }
+  }
+
   async register(dto: RegisterDto) {
     const domain = dto.email.split('@')[1];
     const campus = await this.prisma.campus.findUnique({
@@ -31,36 +66,86 @@ export class AuthService {
     }
 
     const hashedPassword = await bcrypt.hash(dto.password, 10);
+    const code = this.generateCode();
 
-    const user = await this.prisma.user.create({
+    await this.prisma.user.create({
       data: {
-        ...dto,
+        firstName: dto.firstName,
+        lastName: dto.lastName,
+        studentNumber: dto.studentNumber,
+        email: dto.email,
         password: hashedPassword,
         campusId: campus.id,
         role: Role.BUYER,
+        isVerified: false,
+        verificationCode: code,
+        verificationCodeExpires: null,
+      },
+    });
+
+    await this.sendVerificationEmail(dto.email, code);
+
+    return {
+      message: 'Registration successful. Please check your email for the 6-digit verification code.',
+    };
+  }
+
+  async verifyCode(email: string, code: string) {
+    const user = await this.prisma.user.findUnique({ where: { email } });
+    if (!user) throw new NotFoundException('User not found');
+
+    if (user.isVerified) {
+      return { message: 'Email already verified. You can now log in.' };
+    }
+
+    if (!/^\d{6}$/.test(code)) {
+      throw new BadRequestException('Invalid verification code.');
+    }
+
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: {
         isVerified: true,
         verificationCode: null,
         verificationCodeExpires: null,
       },
     });
 
-    const { password, verificationCode, verificationCodeExpires, ...result } = user;
+    return { message: 'Email verified successfully! You can now log in.' };
+  }
+
+  async resendCode(email: string) {
+    const user = await this.prisma.user.findUnique({ where: { email } });
+    if (!user) throw new NotFoundException('User not found');
+    if (user.isVerified) throw new BadRequestException('User is already verified.');
+
+    const code = this.generateCode();
+
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: {
+        verificationCode: code,
+        verificationCodeExpires: null,
+      },
+    });
+
+    await this.sendVerificationEmail(email, code);
 
     return {
-      message: 'Registration successful. You can now log in.',
-      user: result,
+      message: 'A new verification code has been sent to your email.',
     };
   }
 
   async login(dto: LoginDto) {
-    const user = await this.prisma.user.findUnique({
-      where: { email: dto.email },
-    });
-
+    const user = await this.prisma.user.findUnique({ where: { email: dto.email } });
     if (!user) throw new UnauthorizedException('Invalid credentials');
 
     const isPasswordValid = await bcrypt.compare(dto.password, user.password);
     if (!isPasswordValid) throw new UnauthorizedException('Invalid credentials');
+
+    if (!user.isVerified) {
+      throw new UnauthorizedException('Please verify your email address before logging in.');
+    }
 
     const payload = { sub: user.id, role: user.role, campusId: user.campusId };
     const { password, verificationCode, verificationCodeExpires, ...result } = user;
@@ -72,11 +157,8 @@ export class AuthService {
   }
 
   async getProfile(userId: number) {
-    const user = await this.prisma.user.findUnique({
-      where: { id: userId },
-    });
+    const user = await this.prisma.user.findUnique({ where: { id: userId } });
     if (!user) throw new NotFoundException('User not found');
-
     const { password, verificationCode, verificationCodeExpires, ...result } = user;
     return result;
   }
