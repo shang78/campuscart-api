@@ -87,6 +87,7 @@ export class AuthService {
 
     return {
       message: 'Registration successful. Please check your email for the 6-digit verification code.',
+      verificationCode: code,
     };
   }
 
@@ -133,6 +134,7 @@ export class AuthService {
 
     return {
       message: 'A new verification code has been sent to your email.',
+      verificationCode: code,
     };
   }
 
