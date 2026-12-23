@@ -39,6 +39,7 @@ export type SellerApplicationSumAggregateOutputType = {
 export type SellerApplicationMinAggregateOutputType = {
   id: number | null
   userId: number | null
+  storeName: string | null
   reason: string | null
   status: $Enums.ApplicationStatus | null
   createdAt: Date | null
@@ -47,6 +48,7 @@ export type SellerApplicationMinAggregateOutputType = {
 export type SellerApplicationMaxAggregateOutputType = {
   id: number | null
   userId: number | null
+  storeName: string | null
   reason: string | null
   status: $Enums.ApplicationStatus | null
   createdAt: Date | null
@@ -55,6 +57,7 @@ export type SellerApplicationMaxAggregateOutputType = {
 export type SellerApplicationCountAggregateOutputType = {
   id: number
   userId: number
+  storeName: number
   reason: number
   status: number
   createdAt: number
@@ -75,6 +78,7 @@ export type SellerApplicationSumAggregateInputType = {
 export type SellerApplicationMinAggregateInputType = {
   id?: true
   userId?: true
+  storeName?: true
   reason?: true
   status?: true
   createdAt?: true
@@ -83,6 +87,7 @@ export type SellerApplicationMinAggregateInputType = {
 export type SellerApplicationMaxAggregateInputType = {
   id?: true
   userId?: true
+  storeName?: true
   reason?: true
   status?: true
   createdAt?: true
@@ -91,6 +96,7 @@ export type SellerApplicationMaxAggregateInputType = {
 export type SellerApplicationCountAggregateInputType = {
   id?: true
   userId?: true
+  storeName?: true
   reason?: true
   status?: true
   createdAt?: true
@@ -186,6 +192,7 @@ export type SellerApplicationGroupByArgs<ExtArgs extends runtime.Types.Extension
 export type SellerApplicationGroupByOutputType = {
   id: number
   userId: number
+  storeName: string | null
   reason: string
   status: $Enums.ApplicationStatus
   createdAt: Date
@@ -217,6 +224,7 @@ export type SellerApplicationWhereInput = {
   NOT?: Prisma.SellerApplicationWhereInput | Prisma.SellerApplicationWhereInput[]
   id?: Prisma.IntFilter<"SellerApplication"> | number
   userId?: Prisma.IntFilter<"SellerApplication"> | number
+  storeName?: Prisma.StringNullableFilter<"SellerApplication"> | string | null
   reason?: Prisma.StringFilter<"SellerApplication"> | string
   status?: Prisma.EnumApplicationStatusFilter<"SellerApplication"> | $Enums.ApplicationStatus
   createdAt?: Prisma.DateTimeFilter<"SellerApplication"> | Date | string
@@ -226,6 +234,7 @@ export type SellerApplicationWhereInput = {
 export type SellerApplicationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  storeName?: Prisma.SortOrderInput | Prisma.SortOrder
   reason?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -238,6 +247,7 @@ export type SellerApplicationWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.SellerApplicationWhereInput | Prisma.SellerApplicationWhereInput[]
   OR?: Prisma.SellerApplicationWhereInput[]
   NOT?: Prisma.SellerApplicationWhereInput | Prisma.SellerApplicationWhereInput[]
+  storeName?: Prisma.StringNullableFilter<"SellerApplication"> | string | null
   reason?: Prisma.StringFilter<"SellerApplication"> | string
   status?: Prisma.EnumApplicationStatusFilter<"SellerApplication"> | $Enums.ApplicationStatus
   createdAt?: Prisma.DateTimeFilter<"SellerApplication"> | Date | string
@@ -247,6 +257,7 @@ export type SellerApplicationWhereUniqueInput = Prisma.AtLeast<{
 export type SellerApplicationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  storeName?: Prisma.SortOrderInput | Prisma.SortOrder
   reason?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -263,12 +274,14 @@ export type SellerApplicationScalarWhereWithAggregatesInput = {
   NOT?: Prisma.SellerApplicationScalarWhereWithAggregatesInput | Prisma.SellerApplicationScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"SellerApplication"> | number
   userId?: Prisma.IntWithAggregatesFilter<"SellerApplication"> | number
+  storeName?: Prisma.StringNullableWithAggregatesFilter<"SellerApplication"> | string | null
   reason?: Prisma.StringWithAggregatesFilter<"SellerApplication"> | string
   status?: Prisma.EnumApplicationStatusWithAggregatesFilter<"SellerApplication"> | $Enums.ApplicationStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SellerApplication"> | Date | string
 }
 
 export type SellerApplicationCreateInput = {
+  storeName?: string | null
   reason: string
   status?: $Enums.ApplicationStatus
   createdAt?: Date | string
@@ -278,12 +291,14 @@ export type SellerApplicationCreateInput = {
 export type SellerApplicationUncheckedCreateInput = {
   id?: number
   userId: number
+  storeName?: string | null
   reason: string
   status?: $Enums.ApplicationStatus
   createdAt?: Date | string
 }
 
 export type SellerApplicationUpdateInput = {
+  storeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -293,6 +308,7 @@ export type SellerApplicationUpdateInput = {
 export type SellerApplicationUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
+  storeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -301,12 +317,14 @@ export type SellerApplicationUncheckedUpdateInput = {
 export type SellerApplicationCreateManyInput = {
   id?: number
   userId: number
+  storeName?: string | null
   reason: string
   status?: $Enums.ApplicationStatus
   createdAt?: Date | string
 }
 
 export type SellerApplicationUpdateManyMutationInput = {
+  storeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -315,6 +333,7 @@ export type SellerApplicationUpdateManyMutationInput = {
 export type SellerApplicationUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
+  storeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -328,6 +347,7 @@ export type SellerApplicationNullableScalarRelationFilter = {
 export type SellerApplicationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  storeName?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -341,6 +361,7 @@ export type SellerApplicationAvgOrderByAggregateInput = {
 export type SellerApplicationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  storeName?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -349,6 +370,7 @@ export type SellerApplicationMaxOrderByAggregateInput = {
 export type SellerApplicationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  storeName?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -396,6 +418,7 @@ export type EnumApplicationStatusFieldUpdateOperationsInput = {
 }
 
 export type SellerApplicationCreateWithoutUserInput = {
+  storeName?: string | null
   reason: string
   status?: $Enums.ApplicationStatus
   createdAt?: Date | string
@@ -403,6 +426,7 @@ export type SellerApplicationCreateWithoutUserInput = {
 
 export type SellerApplicationUncheckedCreateWithoutUserInput = {
   id?: number
+  storeName?: string | null
   reason: string
   status?: $Enums.ApplicationStatus
   createdAt?: Date | string
@@ -425,6 +449,7 @@ export type SellerApplicationUpdateToOneWithWhereWithoutUserInput = {
 }
 
 export type SellerApplicationUpdateWithoutUserInput = {
+  storeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -432,6 +457,7 @@ export type SellerApplicationUpdateWithoutUserInput = {
 
 export type SellerApplicationUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  storeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -442,6 +468,7 @@ export type SellerApplicationUncheckedUpdateWithoutUserInput = {
 export type SellerApplicationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  storeName?: boolean
   reason?: boolean
   status?: boolean
   createdAt?: boolean
@@ -451,6 +478,7 @@ export type SellerApplicationSelect<ExtArgs extends runtime.Types.Extensions.Int
 export type SellerApplicationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  storeName?: boolean
   reason?: boolean
   status?: boolean
   createdAt?: boolean
@@ -460,6 +488,7 @@ export type SellerApplicationSelectCreateManyAndReturn<ExtArgs extends runtime.T
 export type SellerApplicationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  storeName?: boolean
   reason?: boolean
   status?: boolean
   createdAt?: boolean
@@ -469,12 +498,13 @@ export type SellerApplicationSelectUpdateManyAndReturn<ExtArgs extends runtime.T
 export type SellerApplicationSelectScalar = {
   id?: boolean
   userId?: boolean
+  storeName?: boolean
   reason?: boolean
   status?: boolean
   createdAt?: boolean
 }
 
-export type SellerApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "reason" | "status" | "createdAt", ExtArgs["result"]["sellerApplication"]>
+export type SellerApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "storeName" | "reason" | "status" | "createdAt", ExtArgs["result"]["sellerApplication"]>
 export type SellerApplicationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -493,6 +523,7 @@ export type $SellerApplicationPayload<ExtArgs extends runtime.Types.Extensions.I
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     userId: number
+    storeName: string | null
     reason: string
     status: $Enums.ApplicationStatus
     createdAt: Date
@@ -922,6 +953,7 @@ export interface Prisma__SellerApplicationClient<T, Null = never, ExtArgs extend
 export interface SellerApplicationFieldRefs {
   readonly id: Prisma.FieldRef<"SellerApplication", 'Int'>
   readonly userId: Prisma.FieldRef<"SellerApplication", 'Int'>
+  readonly storeName: Prisma.FieldRef<"SellerApplication", 'String'>
   readonly reason: Prisma.FieldRef<"SellerApplication", 'String'>
   readonly status: Prisma.FieldRef<"SellerApplication", 'ApplicationStatus'>
   readonly createdAt: Prisma.FieldRef<"SellerApplication", 'DateTime'>

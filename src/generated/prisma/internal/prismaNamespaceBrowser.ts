@@ -234,6 +234,7 @@ export type OrderTrackingHistoryScalarFieldEnum = (typeof OrderTrackingHistorySc
 export const SellerApplicationScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  storeName: 'storeName',
   reason: 'reason',
   status: 'status',
   createdAt: 'createdAt'

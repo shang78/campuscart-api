@@ -2,7 +2,7 @@ import { Controller, Post, Body, UseGuards, Get, Patch, Param } from '@nestjs/co
 import { StoresService } from './stores.service';
 import { CreateStoreDto } from './dto/create-store.dto';
 import { ApplySellerDto } from './dto/apply-seller.dto';
-import { CreatePayoutDto } from './dto/create-payout.dto'; // <-- Import added
+import { CreatePayoutDto } from './dto/create-payout.dto';
 import { AuthGuard } from '@nestjs/passport';
 import { RolesGuard } from '../../common/guards/roles.guard';
 import { Roles } from '../../common/decorators/roles.decorator';
@@ -17,7 +17,9 @@ export class StoresController {
   constructor(private readonly storesService: StoresService) {}
 
   @Get()
-  findAll() { return this.storesService.findAllStores(); }
+  findAll() {
+    return this.storesService.findAllStores();
+  }
 
   @ApiBearerAuth()
   @UseGuards(AuthGuard('jwt'))
@@ -37,33 +39,38 @@ export class StoresController {
   @UseGuards(AuthGuard('jwt'))
   @Post('apply')
   apply(@CurrentUser() user: AuthUser, @Body() dto: ApplySellerDto) {
-    return this.storesService.applyForSeller(user.userId, dto.reason);
+    return this.storesService.applyForSeller(user.userId, dto);
   }
 
   @ApiBearerAuth()
   @UseGuards(AuthGuard('jwt'), RolesGuard)
   @Roles(Role.ADMIN)
   @Get('applications')
-  getApplications() { return this.storesService.getApplications(); }
+  getApplications() {
+    return this.storesService.getApplications();
+  }
 
   @ApiBearerAuth()
   @UseGuards(AuthGuard('jwt'), RolesGuard)
   @Roles(Role.ADMIN)
   @Patch('applications/:id/approve')
-  approve(@Param('id') id: string) { return this.storesService.approveSeller(+id); }
+  approve(@Param('id') id: string) {
+    return this.storesService.approveSeller(+id);
+  }
 
   @ApiBearerAuth()
   @UseGuards(AuthGuard('jwt'), RolesGuard)
   @Roles(Role.SELLER)
   @Get('payouts')
-  getPayouts(@CurrentUser() user: AuthUser) { return this.storesService.getPayouts(user.userId); }
+  getPayouts(@CurrentUser() user: AuthUser) {
+    return this.storesService.getPayouts(user.userId);
+  }
 
-  // --- UPDATED ROUTE ---
   @ApiBearerAuth()
   @UseGuards(AuthGuard('jwt'), RolesGuard)
   @Roles(Role.ADMIN)
   @Post('payouts')
-  createPayout(@Body() dto: CreatePayoutDto) { 
+  createPayout(@Body() dto: CreatePayoutDto) {
     return this.storesService.createPayout(dto.storeId, dto.amount);
   }
 }

@@ -192,6 +192,7 @@ model SellerApplication {
   id        Int               @id @default(autoincrement())
   userId    Int               @unique
   user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  storeName String?
   reason    String
   status    ApplicationStatus @default(PENDING)
   createdAt DateTime          @default(now())
